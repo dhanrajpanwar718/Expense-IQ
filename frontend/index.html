@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101b35">
+  <title>ExpenseIQ — Track smarter. Spend wiser.</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-mark">₹</div>
+    <div class="brand-copy">
+      <h1>ExpenseIQ</h1>
+      <p>Track smarter. Spend wiser.</p>
+    </div>
+    <span class="live-pill"><i></i> C++ connected</span>
+  </header>
+
+  <main class="wrap">
+    <section class="welcome">
+      <div>
+        <p class="eyebrow">YOUR MONEY, CLEARER</p>
+        <h2>Know where your money goes.</h2>
+        <p class="muted">A simple view of your income, expenses and budget.</p>
+      </div>
+      <div class="date-chip" id="todayLabel">Today</div>
+    </section>
+
+    <section class="stats">
+      <article class="stat-card income-card">
+        <span class="stat-icon">↗</span><p>Monthly income</p>
+        <strong id="incomeValue">₹0</strong><small>Set your monthly income below</small>
+      </article>
+      <article class="stat-card expense-card">
+        <span class="stat-icon">↘</span><p>Total expenses</p>
+        <strong id="expenseValue">₹0</strong><small id="expenseCaption">This tracked period</small>
+      </article>
+      <article class="stat-card balance-card">
+        <span class="stat-icon">◈</span><p>Remaining balance</p>
+        <strong id="balanceValue">₹0</strong><small>Income minus expenses</small>
+      </article>
+    </section>
+
+    <section id="alertBox" class="alert-box hidden" role="status">
+      <span class="alert-icon">!</span>
+      <div><strong>Budget alert: 60% reached</strong><p id="alertText">Your expenses reached 60% of your income.</p></div>
+    </section>
+
+    <section class="content-grid">
+      <div class="panel">
+        <div class="panel-heading"><div><p class="eyebrow">SET YOUR LIMIT</p><h3>Monthly income</h3></div><span class="heading-icon">💰</span></div>
+        <form id="incomeForm" class="stack">
+          <label for="incomeInput">Income amount (₹)</label>
+          <input id="incomeInput" type="number" min="0" step="0.01" placeholder="e.g. 25000" required>
+          <button class="btn btn-primary" type="submit">Save income</button>
+        </form>
+        <div class="budget-meter">
+          <div class="meter-top"><span>Budget used</span><strong id="budgetPercent">0%</strong></div>
+          <div class="meter-track"><div id="budgetFill" class="meter-fill"></div></div>
+          <div class="meter-bottom"><span id="spentLabel">₹0 spent</span><span id="thresholdLabel">Alert at ₹0</span></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-heading"><div><p class="eyebrow">RECORD A PURCHASE</p><h3>Add an expense</h3></div><span class="heading-icon">🧾</span></div>
+        <form id="expenseForm" class="stack">
+          <label for="titleInput">Expense name</label>
+          <input id="titleInput" maxlength="80" placeholder="e.g. Lunch, bus pass" required>
+          <div class="form-row">
+            <div class="field"><label for="amountInput">Amount (₹)</label><input id="amountInput" type="number" min="0.01" step="0.01" placeholder="250" required></div>
+            <div class="field"><label for="dateInput">Date</label><input id="dateInput" type="date" required></div>
+          </div>
+          <label for="categoryInput">Category</label>
+          <select id="categoryInput">
+            <option>🍲 Food</option><option>🚌 Travel</option><option>📚 Education</option>
+            <option>🏠 Home</option><option>🛍️ Shopping</option><option>💡 Bills</option>
+            <option>🏥 Health</option><option>🎮 Entertainment</option><option>📱 Phone</option>
+            <option>👕 Clothing</option><option>☕ Snacks</option><option>🎁 Gifts</option>
+            <option>🐾 Pets</option><option>🧴 Personal care</option><option>📦 Other</option>
+          </select>
+          <button class="btn btn-primary" type="submit">＋ Add expense</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="panel expenses-panel">
+      <div class="panel-heading list-heading">
+        <div><p class="eyebrow">YOUR RECORDS</p><h3>Recent expenses</h3></div>
+        <span class="count-pill" id="expenseCount">0 items</span>
+      </div>
+      <div id="expenseList" class="expense-list"><p class="empty-state">Loading your expenses…</p></div>
+    </section>
+
+    <footer><span>ExpenseIQ</span> · Built with C++ OOP, HTML, CSS and JavaScript · Saved to a local file</footer>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
